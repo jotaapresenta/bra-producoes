@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva — Se você não faz, a IA faz | Turma Fundadora janeiro/2027</title>
+<meta name="description" content="Reserve sua vaga na turma fundadora: 5 rotinas de IA funcionando na sua semana. R$ 97, janeiro de 2027.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:linear-gradient(160deg,#0b2b33,#071a20 55%,#2a1a05);color:#f5efe4;min-height:100vh;padding:32px 18px}
+.wrap{max-width:560px;margin:auto}
+.badge{display:inline-block;background:#f5a623;color:#1a1200;font-weight:800;padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.08;margin:18px 0 12px}
+h1 em{color:#f5a623;font-style:normal}
+p.sub{font-size:17px;line-height:1.55;color:#d8e2e0}
+ul{margin:20px 0 8px 20px;line-height:1.9;font-size:16px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(245,166,35,.35);border-radius:18px;padding:24px;margin-top:24px;backdrop-filter:blur(6px)}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #3a5a61;background:#0d242b;color:#fff;font-size:16px}
+button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:#f5a623;color:#1a1200;font-size:18px;font-weight:900;cursor:pointer}
+.small{font-size:12.5px;color:#9fb3b0;margin-top:14px;line-height:1.5}
+.price{font-size:20px;font-weight:800;margin-top:18px}.price span{color:#f5a623}
+.ok{display:none;background:#123c2a;border:1px solid #2e7d52;padding:16px;border-radius:12px;margin-top:18px;line-height:1.5}
+</style></head><body><div class="wrap">
+<span class="badge">TURMA FUNDADORA · JANEIRO/2027</span>
+<h1>Se você não faz,<br><em>a IA faz.</em></h1>
+<p class="sub">Reserve sua vaga antes da abertura oficial. Você sai com <strong>5 rotinas de IA funcionando na sua semana</strong> — conteúdo, cliente sumido, respostas, oferta e resumo — com uma regra: a IA rascunha, você aprova. Nada sai no seu nome sem você ver.</p>
+<ul>
+<li>Aulas gravadas curtas + 1 encontro ao vivo de montagem</li>
+<li>Trilhas separadas: profissional/pessoa física e empresa</li>
+<li>Prompts prontos pra copiar e colar</li>
+<li>Quem reserva recebe o aviso primeiro — e garante o preço de fundador</li>
+</ul>
+<p class="price">Investimento da turma fundadora: <span>R$ 97</span></p>
+<div class="card">
+<form id="reserva" method="POST" action="__FORM_ENDPOINT__">
+<label for="nome">Seu nome</label><input id="nome" name="nome" required autocomplete="name" placeholder="Como posso te chamar?">
+<label for="whats">WhatsApp (com DDD)</label><input id="whats" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(22) 99999-9999">
+<label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@email.com">
+<label for="perfil">Você vem como…</label>
+<select id="perfil" name="perfil" required>
+<option value="">Escolha uma opção</option>
+<option value="pf">Profissional / pessoa física</option>
+<option value="empresa">Empresa / pequeno negócio</option>
+</select>
+<input type="hidden" name="origem" value="ebook-rotina">
+<button type="submit">Quero reservar minha vaga →</button>
+<p class="small">Reserva sem pagamento agora. Seus dados são usados só para te avisar da abertura da turma e enviar o conteúdo ROTINA (LGPD). Sem spam, sem compartilhar com terceiros.</p>
+</form>
+<div class="ok" id="ok">✅ <strong>Reserva registrada!</strong> Fica de olho no WhatsApp e no e-mail: você recebe o aviso da turma fundadora antes de todo mundo. Enquanto isso, começa segunda com a rotina 1 do e-book.</div>
+</div>
+<p class="small" style="text-align:center;margin-top:22px">@jotaapresenta · Jota Apresenta</p>
+</div>
+<script>
+// Endpoint Apps Script → planilha "Leads Curso IA - Reserva" (trocar após publicar o script)
+document.getElementById('reserva').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this, btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Registrando…';
+  if(f.action.includes('__FORM_ENDPOINT__')){document.getElementById('ok').style.display='block';btn.textContent='Reserva registrada ✓';return;}
+  fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)})
+    .then(function(){document.getElementById('ok').style.display='block';btn.textContent='Reserva registrada ✓';})
+    .catch(function(){btn.disabled=false;btn.textContent='Tentar de novo →';});
+});
+</script></body></html>
