@@ -30,15 +30,15 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;backg
 </ul>
 <p class="price">Investimento da turma fundadora: <span>R$ 97</span></p>
 <div class="card">
-<form id="reserva" method="POST" action="__FORM_ENDPOINT__">
-<label for="nome">Seu nome</label><input id="nome" name="nome" required autocomplete="name" placeholder="Como posso te chamar?">
-<label for="whats">WhatsApp (com DDD)</label><input id="whats" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(22) 99999-9999">
-<label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@email.com">
+<form id="reserva" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSe0vRmdV62HlmvoVAuw5IfdyfC3JSIuQodHT2wcmYYmpYl3UQ/formResponse">
+<label for="nome">Seu nome</label><input id="nome" name="entry.356216053" required autocomplete="name" placeholder="Como posso te chamar?">
+<label for="whats">WhatsApp (com DDD)</label><input id="whats" name="entry.541658826" required inputmode="tel" autocomplete="tel" placeholder="(22) 99999-9999">
+<label for="email">E-mail</label><input id="email" name="entry.1510596413" type="email" required autocomplete="email" placeholder="voce@email.com">
 <label for="perfil">Você vem como…</label>
-<select id="perfil" name="perfil" required>
+<select id="perfil" name="entry.1303660587" required>
 <option value="">Escolha uma opção</option>
-<option value="pf">Profissional / pessoa física</option>
-<option value="empresa">Empresa / pequeno negócio</option>
+<option value="Profissional / pessoa física">Profissional / pessoa física</option>
+<option value="Empresa / pequeno negócio">Empresa / pequeno negócio</option>
 </select>
 <input type="hidden" name="origem" value="ebook-rotina">
 <button type="submit">Quero reservar minha vaga →</button>
@@ -53,7 +53,7 @@ button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;backg
 document.getElementById('reserva').addEventListener('submit',function(e){
   e.preventDefault();
   var f=this, btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Registrando…';
-  if(f.action.includes('__FORM_ENDPOINT__')){document.getElementById('ok').style.display='block';btn.textContent='Reserva registrada ✓';return;}
+  
   fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)})
     .then(function(){document.getElementById('ok').style.display='block';btn.textContent='Reserva registrada ✓';})
     .catch(function(){btn.disabled=false;btn.textContent='Tentar de novo →';});
